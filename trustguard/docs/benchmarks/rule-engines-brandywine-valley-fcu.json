@@ -1,0 +1,235 @@
+{
+  "generated_at": "2026-12-21T16:52:08.374454+00:00",
+  "tenant": "brandywine-valley-fcu",
+  "alert_budget_per_day": 40.0,
+  "training_window": {
+    "start": "2026-05-01T04:00:56+00:00",
+    "end": "2026-09-11T21:27:58+00:00",
+    "days": 133.7,
+    "transactions": 138346,
+    "fraud": 195
+  },
+  "holdout_window": {
+    "start": "2026-09-11T21:30:54+00:00",
+    "end": "2026-11-04T23:35:37+00:00",
+    "days": 54.1,
+    "transactions": 41482,
+    "fraud": 125
+  },
+  "original_miner": {
+    "seconds": 17.4,
+    "rules": 11,
+    "score_ge_50": {
+      "alerts": 129,
+      "true_positives": 100,
+      "false_positives": 29,
+      "precision": 0.7752,
+      "recall": 0.8,
+      "alerts_per_day": 2.39,
+      "fraud_dollars_caught": 100876.03,
+      "false_positive_rate": 0.000701
+    },
+    "any_rule_fires": {
+      "alerts": 181,
+      "true_positives": 102,
+      "false_positives": 79,
+      "precision": 0.5635,
+      "recall": 0.816,
+      "alerts_per_day": 3.35,
+      "fraud_dollars_caught": 137335.89,
+      "false_positive_rate": 0.00191
+    },
+    "ranking_average_precision": 0.7747,
+    "at_original_miner_volume": {
+      "alerts": 129,
+      "alerts_per_day": 2.39,
+      "true_positives": 100.0,
+      "precision": 0.7752,
+      "recall": 0.8,
+      "fraud_dollars_caught": 100876.03
+    },
+    "at_half_budget": {
+      "alerts": 181,
+      "alerts_per_day": 3.35,
+      "true_positives": 102.0,
+      "precision": 0.5635,
+      "recall": 0.816,
+      "fraud_dollars_caught": 137335.89
+    }
+  },
+  "rule_intelligence": {
+    "seconds": 2.7,
+    "rules": 12,
+    "score_ge_50": {
+      "alerts": 279,
+      "true_positives": 104,
+      "false_positives": 175,
+      "precision": 0.3728,
+      "recall": 0.832,
+      "alerts_per_day": 5.16,
+      "fraud_dollars_caught": 114823.72,
+      "false_positive_rate": 0.004231
+    },
+    "any_rule_fires": {
+      "alerts": 1487,
+      "true_positives": 122,
+      "false_positives": 1365,
+      "precision": 0.082,
+      "recall": 0.976,
+      "alerts_per_day": 27.49,
+      "fraud_dollars_caught": 146087.57,
+      "false_positive_rate": 0.033005
+    },
+    "ranking_average_precision": 0.6978,
+    "at_original_miner_volume": {
+      "alerts": 129,
+      "alerts_per_day": 2.39,
+      "true_positives": 99.7,
+      "precision": 0.7725,
+      "recall": 0.7972,
+      "fraud_dollars_caught": 103995.68
+    },
+    "at_half_budget": {
+      "alerts": 1081,
+      "alerts_per_day": 19.99,
+      "true_positives": 121.3,
+      "precision": 0.1123,
+      "recall": 0.9707,
+      "fraud_dollars_caught": 145840.63
+    },
+    "engine": {
+      "engine": "trustguard-rule-intelligence 1.0",
+      "teacher": {
+        "trees": 74,
+        "validation_average_precision": 0.7208,
+        "training_rows": 110676,
+        "features": 73
+      },
+      "decision_paths_extracted": 1246,
+      "candidate_rules_evaluated": 7846,
+      "candidates_meeting_minimums": 1236,
+      "refinements_kept": 858,
+      "dropped_as_unstable": 479,
+      "rules_selected": 12,
+      "fraud_covered_in_training": 0.9846,
+      "training_alerts_per_day": 29.23,
+      "teacher_top1pct_captured_by_rules": 0.6033,
+      "seconds": {
+        "teacher": 1.8,
+        "paths": 0.0,
+        "search": 0.5,
+        "selection": 0.4
+      }
+    }
+  },
+  "rule_intelligence_joint_points": {
+    "rules": 12,
+    "score_ge_50": {
+      "alerts": 99,
+      "true_positives": 86,
+      "false_positives": 13,
+      "precision": 0.8687,
+      "recall": 0.688,
+      "alerts_per_day": 1.83,
+      "fraud_dollars_caught": 66821.66,
+      "false_positive_rate": 0.000314
+    },
+    "any_rule_fires": {
+      "alerts": 1487,
+      "true_positives": 122,
+      "false_positives": 1365,
+      "precision": 0.082,
+      "recall": 0.976,
+      "alerts_per_day": 27.49,
+      "fraud_dollars_caught": 146087.57,
+      "false_positive_rate": 0.033005
+    },
+    "ranking_average_precision": 0.8261,
+    "at_original_miner_volume": {
+      "alerts": 129,
+      "alerts_per_day": 2.39,
+      "true_positives": 102.0,
+      "precision": 0.7907,
+      "recall": 0.816,
+      "fraud_dollars_caught": 113786.53
+    },
+    "at_half_budget": {
+      "alerts": 1081,
+      "alerts_per_day": 19.99,
+      "true_positives": 121.3,
+      "precision": 0.1122,
+      "recall": 0.9703,
+      "fraud_dollars_caught": 145827.37
+    }
+  },
+  "rule_intelligence_no_dollar_weighting": {
+    "rules": 11,
+    "score_ge_50": {
+      "alerts": 136,
+      "true_positives": 106,
+      "false_positives": 30,
+      "precision": 0.7794,
+      "recall": 0.848,
+      "alerts_per_day": 2.51,
+      "fraud_dollars_caught": 135980.82,
+      "false_positive_rate": 0.000725
+    },
+    "any_rule_fires": {
+      "alerts": 490,
+      "true_positives": 118,
+      "false_positives": 372,
+      "precision": 0.2408,
+      "recall": 0.944,
+      "alerts_per_day": 9.06,
+      "fraud_dollars_caught": 143901.54,
+      "false_positive_rate": 0.008995
+    },
+    "ranking_average_precision": 0.7879,
+    "at_original_miner_volume": {
+      "alerts": 129,
+      "alerts_per_day": 2.39,
+      "true_positives": 106.0,
+      "precision": 0.8217,
+      "recall": 0.848,
+      "fraud_dollars_caught": 135980.82
+    },
+    "at_half_budget": {
+      "alerts": 490,
+      "alerts_per_day": 9.06,
+      "true_positives": 118.0,
+      "precision": 0.2408,
+      "recall": 0.944,
+      "fraud_dollars_caught": 143901.54
+    }
+  },
+  "holdout_fraud_dollars": 146866.62,
+  "rules": {
+    "original_miner": [
+      "A device shared by 2+ members",
+      "5+ small charges in the last hour, 170+ km from home and 8+ transactions in 24 hours",
+      "A wire, amount of $1,800 or more and $230+ in check deposits in 7 days",
+      "Travel faster than 240 km/h since the last purchase and 170+ km from home",
+      "A P2P transfer, amount of $1,800 or more and a payee with 1+ new senders this week",
+      "170+ km from home, amount of $590 or more and a merchant with elevated fraud history (risk \u2265 0.08)",
+      "170+ km from home, $900+ spent in 24 hours and $56+ spent in the last hour",
+      "Amount of $1,800 or more, a payee added 0 days ago or less and amount at least 12.0x the member's average",
+      "A device first seen 1 days ago or less and 4+ transactions in 24 hours",
+      "A P2P transfer, amount of $590 or more and a payee receiving from 2+ members",
+      "Amount at least 4.8x the member's average, $900+ spent in 24 hours and $230+ in check deposits in 7 days"
+    ],
+    "rule_intelligence": [
+      "A device shared by 2+ members",
+      "A device first seen 1 days ago or less, at an unusual hour for this member and a password reset in the last 72 hours",
+      "Amount of $310 or more, amount at least 4.1x the member's average, 110+ km from home and not with biometrics",
+      "A device first seen 1 days ago or less and 110+ km from home",
+      "Amount of $310 or more, amount at least 5.3x the member's average, $1,800+ spent in 24 hours and txn count 7d \u2264 16.0",
+      "Amount of $380 or more, device age days \u2265 1.2, distance from home km \u2264 110.0 and a payee added 6 days ago or less",
+      "Amount of $230 or more, $110+ spent in the last hour, 110+ km from home and not a P2P transfer",
+      "$110+ spent in the last hour, 110+ km from home, a merchant with elevated fraud history (risk \u2265 0.10) and minutes since ",
+      "Amount of $310 or more, 110+ km from home and not with biometrics",
+      "$68+ spent in 24 hours, 110+ km from home and minutes since last geo txn \u2264 83.0",
+      "Amount of $300 or more, amount sum 24h \u2264 2100.0, linked to 237+ members through devices or payees and not with chip",
+      "Amount of $180 or more, $440+ spent in 24 hours, $320+ spent in 7 days and txn count 7d \u2264 31.0"
+    ]
+  }
+}

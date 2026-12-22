@@ -1,0 +1,238 @@
+{
+  "generated_at": "2026-12-21T16:54:08.306596+00:00",
+  "tenant": "bench-s101",
+  "alert_budget_per_day": 40.0,
+  "training_window": {
+    "start": "2025-11-01T04:03:27+00:00",
+    "end": "2026-07-14T16:00:32+00:00",
+    "days": 255.5,
+    "transactions": 870636,
+    "fraud": 1764
+  },
+  "holdout_window": {
+    "start": "2026-07-14T16:01:11+00:00",
+    "end": "2026-10-26T14:09:39+00:00",
+    "days": 103.9,
+    "transactions": 325919,
+    "fraud": 586
+  },
+  "original_miner": {
+    "seconds": 27.9,
+    "rules": 12,
+    "score_ge_50": {
+      "alerts": 511,
+      "true_positives": 395,
+      "false_positives": 116,
+      "precision": 0.773,
+      "recall": 0.6741,
+      "alerts_per_day": 4.92,
+      "fraud_dollars_caught": 586532.16,
+      "false_positive_rate": 0.000357
+    },
+    "any_rule_fires": {
+      "alerts": 634,
+      "true_positives": 404,
+      "false_positives": 230,
+      "precision": 0.6372,
+      "recall": 0.6894,
+      "alerts_per_day": 6.1,
+      "fraud_dollars_caught": 705802.67,
+      "false_positive_rate": 0.000707
+    },
+    "ranking_average_precision": 0.5616,
+    "at_original_miner_volume": {
+      "alerts": 511,
+      "alerts_per_day": 4.92,
+      "true_positives": 395.0,
+      "precision": 0.773,
+      "recall": 0.6741,
+      "fraud_dollars_caught": 586532.16
+    },
+    "at_half_budget": {
+      "alerts": 634,
+      "alerts_per_day": 6.1,
+      "true_positives": 404.0,
+      "precision": 0.6372,
+      "recall": 0.6894,
+      "fraud_dollars_caught": 705802.67
+    }
+  },
+  "rule_intelligence": {
+    "seconds": 34.1,
+    "rules": 14,
+    "score_ge_50": {
+      "alerts": 982,
+      "true_positives": 512,
+      "false_positives": 470,
+      "precision": 0.5214,
+      "recall": 0.8737,
+      "alerts_per_day": 9.45,
+      "fraud_dollars_caught": 741590.57,
+      "false_positive_rate": 0.001445
+    },
+    "any_rule_fires": {
+      "alerts": 1181,
+      "true_positives": 531,
+      "false_positives": 650,
+      "precision": 0.4496,
+      "recall": 0.9061,
+      "alerts_per_day": 11.36,
+      "fraud_dollars_caught": 791129.57,
+      "false_positive_rate": 0.001998
+    },
+    "ranking_average_precision": 0.6919,
+    "at_original_miner_volume": {
+      "alerts": 511,
+      "alerts_per_day": 4.92,
+      "true_positives": 382.6,
+      "precision": 0.7487,
+      "recall": 0.6528,
+      "fraud_dollars_caught": 525032.41
+    },
+    "at_half_budget": {
+      "alerts": 1181,
+      "alerts_per_day": 11.36,
+      "true_positives": 531.0,
+      "precision": 0.4496,
+      "recall": 0.9061,
+      "fraud_dollars_caught": 791129.57
+    },
+    "engine": {
+      "engine": "trustguard-rule-intelligence 1.0",
+      "teacher": {
+        "trees": 250,
+        "validation_average_precision": 0.8452,
+        "training_rows": 120000,
+        "features": 73
+      },
+      "decision_paths_extracted": 5375,
+      "candidate_rules_evaluated": 9215,
+      "candidates_meeting_minimums": 2269,
+      "refinements_kept": 219,
+      "dropped_as_unstable": 204,
+      "rules_selected": 14,
+      "fraud_covered_in_training": 0.8974,
+      "training_alerts_per_day": 12.74,
+      "teacher_top1pct_captured_by_rules": 0.3054,
+      "seconds": {
+        "teacher": 11.2,
+        "paths": 0.2,
+        "search": 15.7,
+        "selection": 7.0
+      }
+    }
+  },
+  "rule_intelligence_joint_points": {
+    "rules": 14,
+    "score_ge_50": {
+      "alerts": 546,
+      "true_positives": 356,
+      "false_positives": 190,
+      "precision": 0.652,
+      "recall": 0.6075,
+      "alerts_per_day": 5.25,
+      "fraud_dollars_caught": 457587.86,
+      "false_positive_rate": 0.000584
+    },
+    "any_rule_fires": {
+      "alerts": 1181,
+      "true_positives": 531,
+      "false_positives": 650,
+      "precision": 0.4496,
+      "recall": 0.9061,
+      "alerts_per_day": 11.36,
+      "fraud_dollars_caught": 791129.57,
+      "false_positive_rate": 0.001998
+    },
+    "ranking_average_precision": 0.6843,
+    "at_original_miner_volume": {
+      "alerts": 511,
+      "alerts_per_day": 4.92,
+      "true_positives": 350.0,
+      "precision": 0.685,
+      "recall": 0.5973,
+      "fraud_dollars_caught": 455701.54
+    },
+    "at_half_budget": {
+      "alerts": 1181,
+      "alerts_per_day": 11.36,
+      "true_positives": 531.0,
+      "precision": 0.4496,
+      "recall": 0.9061,
+      "fraud_dollars_caught": 791129.57
+    }
+  },
+  "rule_intelligence_no_dollar_weighting": {
+    "rules": 14,
+    "score_ge_50": {
+      "alerts": 1342,
+      "true_positives": 531,
+      "false_positives": 811,
+      "precision": 0.3957,
+      "recall": 0.9061,
+      "alerts_per_day": 12.91,
+      "fraud_dollars_caught": 640648.01,
+      "false_positive_rate": 0.002493
+    },
+    "any_rule_fires": {
+      "alerts": 1853,
+      "true_positives": 534,
+      "false_positives": 1319,
+      "precision": 0.2882,
+      "recall": 0.9113,
+      "alerts_per_day": 17.83,
+      "fraud_dollars_caught": 648764.3,
+      "false_positive_rate": 0.004054
+    },
+    "ranking_average_precision": 0.6509,
+    "at_original_miner_volume": {
+      "alerts": 511,
+      "alerts_per_day": 4.92,
+      "true_positives": 388.0,
+      "precision": 0.7593,
+      "recall": 0.6621,
+      "fraud_dollars_caught": 416759.24
+    },
+    "at_half_budget": {
+      "alerts": 1853,
+      "alerts_per_day": 17.83,
+      "true_positives": 534.0,
+      "precision": 0.2882,
+      "recall": 0.9113,
+      "fraud_dollars_caught": 648764.3
+    }
+  },
+  "holdout_fraud_dollars": 883288.43,
+  "rules": {
+    "original_miner": [
+      "4+ small charges in the last hour",
+      "A device shared by 2+ members and mcc_risk_category unknown",
+      "A device shared by 2+ members, a merchant with elevated fraud history (risk \u2265 0.09) and a device first seen 0 days ago o",
+      "A wire and at an unusual hour for this member",
+      "A P2P transfer and amount at least 13.0x the member's average",
+      "A wire, amount of $1,600 or more and a payee added 1 days ago or less",
+      "2,000+ km from home, amount at least 4.0x the member's average and 1+ transactions in the last hour",
+      "Amount of $1,600 or more and a merchant with elevated fraud history (risk \u2265 0.32)",
+      "A device first seen 0 days ago or less, 16+ km from home and online",
+      "A P2P transfer, amount of $1,600 or more and $3,300+ spent in 7 days",
+      "160+ km from the previous purchase, amount at least 4.0x the member's average and 16+ km from home",
+      "Amount of $1,600 or more, at an unusual hour for this member and $1,100+ in check deposits in 7 days"
+    ],
+    "rule_intelligence": [
+      "A device shared by 2+ members",
+      "A device first seen 160 days ago or less, 6+ km from home and not a P2P transfer",
+      "A P2P transfer, amount of $700 or more, amount at least 2.2x the member's average and graph component size \u2264 681.0",
+      "Amount of $220 or more, a one-time code and not online",
+      "Amount of $160 or more, 52+ km from home and travel faster than 1 km/h since the last purchase",
+      "Amount of $2,900 or more, amount at least 19.0x the member's average and txn count 7d \u2264 18.0",
+      "Amount ratio avg 90d \u2264 19.0, a device first seen 0 days ago or less, device member count \u2264 1.0 and 4+ transactions in th",
+      "A P2P transfer, account age days \u2265 470.0, amount at least 5.2x the member's average and a payee added 31 days ago or les",
+      "Amount of $810 or more, overnight and txn count 7d \u2264 24.0",
+      "An account 300 days old or less, amount of $300 or more, $4,000+ in check deposits in 72 hours and merchant risk score \u2264",
+      "Account age days \u2265 110.0, an account 300 days old or less, $720+ spent in 24 hours and a merchant with elevated fraud hi",
+      "Amount of $1,900 or more, $4,900+ spent in 7 days and $4,100+ in check deposits in 7 days",
+      "A device first seen 0 days ago or less, at an unusual hour for this member and a merchant with elevated fraud history (r",
+      "Amount of $61 or more, a magnetic-stripe swipe and 52+ km from home"
+    ]
+  }
+}

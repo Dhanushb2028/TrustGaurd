@@ -1,0 +1,6 @@
+trans_date_trans_time,cc_num,merchant,category,amt,first,last,gender,street,city,state,zip,lat,long,city_pop,job,dob,trans_num,unix_time,merch_lat,merch_long,is_fraud
+2024-01-15 10:23:45,4532015112830366,fraud_amazon.com,shopping_net,42.50,Alice,Smith,F,123 Main St,Springfield,IL,62701,39.7817,-89.6501,117006,Software Engineer,1985-03-12,abc123def456789012345678901234,1705313025,39.9231,-89.4321,0
+2024-01-15 11:45:00,4532015112830366,fraud_target.com,shopping_pos,15.99,Alice,Smith,F,123 Main St,Springfield,IL,62701,39.7817,-89.6501,117006,Software Engineer,1985-03-12,bcd234ef5678901234567890123456,1705317900,39.8012,-89.7001,0
+2024-01-16 08:12:30,4916338506082832,gas_station_bp,gas_transport,55.00,Bob,Jones,M,456 Oak Ave,Chicago,IL,60601,41.8781,-87.6298,2693976,Teacher,1990-07-22,cde345fg6789012345678901234567,1705392750,41.9020,-87.5500,1
+2024-01-16 14:30:00,4532015112830366,grocery_whole_foods,grocery_pos,128.75,Alice,Smith,F,123 Main St,Springfield,IL,62701,39.7817,-89.6501,117006,Software Engineer,1985-03-12,def456gh7890123456789012345678,1705415400,39.7900,-89.6200,0
+2024-01-17 22:05:11,4916338506082832,online_casino_xyz,entertainment,500.00,Bob,Jones,M,456 Oak Ave,Chicago,IL,60601,41.8781,-87.6298,2693976,Teacher,1990-07-22,efg567hi8901234567890123456789,1705532711,41.8500,-87.7000,1

@@ -1,0 +1,238 @@
+{
+  "generated_at": "2026-12-21T16:51:25.818742+00:00",
+  "tenant": "bench-s202",
+  "alert_budget_per_day": 40.0,
+  "training_window": {
+    "start": "2025-11-01T04:00:40+00:00",
+    "end": "2026-07-14T15:59:20+00:00",
+    "days": 255.5,
+    "transactions": 888150,
+    "fraud": 1597
+  },
+  "holdout_window": {
+    "start": "2026-07-14T15:59:57+00:00",
+    "end": "2026-10-27T00:30:44+00:00",
+    "days": 104.4,
+    "transactions": 332276,
+    "fraud": 673
+  },
+  "original_miner": {
+    "seconds": 24.7,
+    "rules": 12,
+    "score_ge_50": {
+      "alerts": 515,
+      "true_positives": 408,
+      "false_positives": 107,
+      "precision": 0.7922,
+      "recall": 0.6062,
+      "alerts_per_day": 4.94,
+      "fraud_dollars_caught": 408572.63,
+      "false_positive_rate": 0.000323
+    },
+    "any_rule_fires": {
+      "alerts": 659,
+      "true_positives": 421,
+      "false_positives": 238,
+      "precision": 0.6388,
+      "recall": 0.6256,
+      "alerts_per_day": 6.32,
+      "fraud_dollars_caught": 569330.37,
+      "false_positive_rate": 0.000718
+    },
+    "ranking_average_precision": 0.5476,
+    "at_original_miner_volume": {
+      "alerts": 515,
+      "alerts_per_day": 4.94,
+      "true_positives": 408.0,
+      "precision": 0.7922,
+      "recall": 0.6062,
+      "fraud_dollars_caught": 408572.63
+    },
+    "at_half_budget": {
+      "alerts": 659,
+      "alerts_per_day": 6.32,
+      "true_positives": 421.0,
+      "precision": 0.6388,
+      "recall": 0.6256,
+      "fraud_dollars_caught": 569330.37
+    }
+  },
+  "rule_intelligence": {
+    "seconds": 45.8,
+    "rules": 14,
+    "score_ge_50": {
+      "alerts": 1332,
+      "true_positives": 603,
+      "false_positives": 729,
+      "precision": 0.4527,
+      "recall": 0.896,
+      "alerts_per_day": 12.76,
+      "fraud_dollars_caught": 698580.01,
+      "false_positive_rate": 0.002198
+    },
+    "any_rule_fires": {
+      "alerts": 2098,
+      "true_positives": 617,
+      "false_positives": 1481,
+      "precision": 0.2941,
+      "recall": 0.9168,
+      "alerts_per_day": 20.1,
+      "fraud_dollars_caught": 761286.94,
+      "false_positive_rate": 0.004466
+    },
+    "ranking_average_precision": 0.7205,
+    "at_original_miner_volume": {
+      "alerts": 515,
+      "alerts_per_day": 4.94,
+      "true_positives": 434.8,
+      "precision": 0.8444,
+      "recall": 0.6461,
+      "fraud_dollars_caught": 468143.62
+    },
+    "at_half_budget": {
+      "alerts": 2087,
+      "alerts_per_day": 20.0,
+      "true_positives": 616.8,
+      "precision": 0.2955,
+      "recall": 0.9165,
+      "fraud_dollars_caught": 760386.45
+    },
+    "engine": {
+      "engine": "trustguard-rule-intelligence 1.0",
+      "teacher": {
+        "trees": 349,
+        "validation_average_precision": 0.8969,
+        "training_rows": 120000,
+        "features": 73
+      },
+      "decision_paths_extracted": 7369,
+      "candidate_rules_evaluated": 10009,
+      "candidates_meeting_minimums": 2681,
+      "refinements_kept": 0,
+      "dropped_as_unstable": 257,
+      "rules_selected": 14,
+      "fraud_covered_in_training": 0.9399,
+      "training_alerts_per_day": 23.39,
+      "teacher_top1pct_captured_by_rules": 0.3959,
+      "seconds": {
+        "teacher": 13.7,
+        "paths": 0.2,
+        "search": 21.7,
+        "selection": 10.2
+      }
+    }
+  },
+  "rule_intelligence_joint_points": {
+    "rules": 14,
+    "score_ge_50": {
+      "alerts": 639,
+      "true_positives": 496,
+      "false_positives": 143,
+      "precision": 0.7762,
+      "recall": 0.737,
+      "alerts_per_day": 6.12,
+      "fraud_dollars_caught": 533768.52,
+      "false_positive_rate": 0.000431
+    },
+    "any_rule_fires": {
+      "alerts": 2098,
+      "true_positives": 617,
+      "false_positives": 1481,
+      "precision": 0.2941,
+      "recall": 0.9168,
+      "alerts_per_day": 20.1,
+      "fraud_dollars_caught": 761286.94,
+      "false_positive_rate": 0.004466
+    },
+    "ranking_average_precision": 0.7741,
+    "at_original_miner_volume": {
+      "alerts": 515,
+      "alerts_per_day": 4.94,
+      "true_positives": 437.0,
+      "precision": 0.8486,
+      "recall": 0.6494,
+      "fraud_dollars_caught": 474404.04
+    },
+    "at_half_budget": {
+      "alerts": 2087,
+      "alerts_per_day": 20.0,
+      "true_positives": 611.0,
+      "precision": 0.2928,
+      "recall": 0.9079,
+      "fraud_dollars_caught": 757022.98
+    }
+  },
+  "rule_intelligence_no_dollar_weighting": {
+    "rules": 14,
+    "score_ge_50": {
+      "alerts": 1093,
+      "true_positives": 596,
+      "false_positives": 497,
+      "precision": 0.5453,
+      "recall": 0.8856,
+      "alerts_per_day": 10.47,
+      "fraud_dollars_caught": 628062.22,
+      "false_positive_rate": 0.001499
+    },
+    "any_rule_fires": {
+      "alerts": 2489,
+      "true_positives": 631,
+      "false_positives": 1858,
+      "precision": 0.2535,
+      "recall": 0.9376,
+      "alerts_per_day": 23.85,
+      "fraud_dollars_caught": 805730.47,
+      "false_positive_rate": 0.005603
+    },
+    "ranking_average_precision": 0.7789,
+    "at_original_miner_volume": {
+      "alerts": 515,
+      "alerts_per_day": 4.94,
+      "true_positives": 455.7,
+      "precision": 0.8849,
+      "recall": 0.6771,
+      "fraud_dollars_caught": 466381.34
+    },
+    "at_half_budget": {
+      "alerts": 2087,
+      "alerts_per_day": 20.0,
+      "true_positives": 620.9,
+      "precision": 0.2975,
+      "recall": 0.9226,
+      "fraud_dollars_caught": 754568.12
+    }
+  },
+  "holdout_fraud_dollars": 836997.22,
+  "rules": {
+    "original_miner": [
+      "3+ small charges in the last hour",
+      "A device shared by 3+ members and mcc_risk_category unknown",
+      "A P2P transfer and amount at least 15.0x the member's average",
+      "A wire and at an unusual hour for this member",
+      "A device shared by 3+ members, a merchant with elevated fraud history (risk \u2265 0.09) and a device first seen 0 days ago o",
+      "A wire, amount at least 15.0x the member's average and amount of $1,800 or more",
+      "2,500+ km from home and amount far above the member's normal (z \u2265 1.9)",
+      "Amount of $1,800 or more and at a high-risk merchant category",
+      "A device first seen 0 days ago or less and 13+ km from home",
+      "Amount of $1,800 or more, at an unusual hour for this member and $1,000+ in check deposits in 7 days",
+      "170+ km from the previous purchase, amount far above the member's normal (z \u2265 1.9) and 13+ km from home",
+      "A P2P transfer, amount of $1,800 or more and $3,600+ spent in 7 days"
+    ],
+    "rule_intelligence": [
+      "A device first seen 0 days ago or less and a device shared by 2+ members",
+      "A payee added 14 days ago or less, payee global age days \u2265 17.0 and payee member count \u2264 4.0",
+      "Amount at least 20.0x the member's average and not a bill payment",
+      "Amount \u2264 390.0, amount ratio avg 90d \u2264 20.0 and 2+ small charges in the last hour",
+      "$330+ spent in the last hour, $470+ spent in 24 hours, amount far above the member's normal (z \u2265 -0.2) and 50+ km from h",
+      "A P2P transfer and amount of $530 or more",
+      "Amount of $390 or more, amount ratio avg 90d \u2264 20.0, amount sum 24h \u2264 1800.0 and 50+ km from home",
+      "An account 310 days old or less, $2,200+ spent in 7 days, $3,500+ in check deposits in 72 hours and a merchant with elev",
+      "A device first seen 0 days ago or less and 50+ km from home",
+      "Amount far above the member's normal (z \u2265 -0.1), amount zscore 90d \u2264 5.2, a magnetic-stripe swipe and 50+ km from home",
+      "Amount of $1,100 or more, amount sum 24h \u2264 130.0 and not a bill payment",
+      "An account 290 days old or less, amount at least 3.6x the member's average, $3,500+ in check deposits in 72 hours and me",
+      "An ATM withdrawal, amount of $390 or more, $230+ in check deposits in 7 days and implied speed kmh \u2264 670.0",
+      "A device first seen 0 days ago or less and at an unusual hour for this member"
+    ]
+  }
+}

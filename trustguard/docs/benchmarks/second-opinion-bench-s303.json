@@ -1,0 +1,69 @@
+{
+  "tenant": "bench-s303",
+  "holdout_window": {
+    "start": "2026-07-14T16:00:01+00:00",
+    "end": "2026-10-28T14:00:00+00:00",
+    "days": 105.9,
+    "transactions": 323408,
+    "fraud": 569
+  },
+  "rows_scored": 40569,
+  "legit_sample_weight": 8.071,
+  "heuristic_stand_in": {
+    "ms_per_transaction": 0.044,
+    "likely_fraud_share": 0.00045,
+    "likely_fraud_fraud_cases": 81,
+    "likely_fraud_precision": 0.5564,
+    "needs_review_share": 0.015,
+    "needs_review_fraud_cases": 227,
+    "needs_review_precision": 0.0468,
+    "likely_legit_share": 0.98455,
+    "likely_legit_fraud_cases": 261,
+    "likely_legit_precision": 0.0008,
+    "fraud_total": 569
+  },
+  "sentinel": {
+    "ms_per_transaction_batch": 0.0047,
+    "seconds_to_train": 12.6,
+    "likely_fraud_share": 0.0019,
+    "likely_fraud_fraud_cases": 503,
+    "likely_fraud_precision": 0.8166,
+    "needs_review_share": 0.00138,
+    "needs_review_fraud_cases": 60,
+    "needs_review_precision": 0.1341,
+    "likely_legit_share": 0.99671,
+    "likely_legit_fraud_cases": 6,
+    "likely_legit_precision": 0.0,
+    "fraud_total": 569,
+    "full_holdout": {
+      "transactions": 323408,
+      "fraud": 569,
+      "average_precision": 0.8439,
+      "roc_auc": 0.998,
+      "brier": 0.000468,
+      "likely_fraud_precision": 0.8219,
+      "likely_fraud_recall": 0.884,
+      "likely_fraud_count": 612,
+      "likely_legit_share": 0.9969,
+      "fraud_called_likely_legit": 6,
+      "calibration_error": 0.00033,
+      "precision_top_0_5pct": 0.35,
+      "fraud_dollars_in_top_0_5pct": 888282.0
+    },
+    "validation": {
+      "transactions": 170406,
+      "fraud": 353,
+      "average_precision": 0.9333,
+      "roc_auc": 0.9999,
+      "brier": 0.000292,
+      "likely_fraud_precision": 0.9119,
+      "likely_fraud_recall": 0.9093,
+      "likely_fraud_count": 352,
+      "likely_legit_share": 0.9966,
+      "fraud_called_likely_legit": 5,
+      "calibration_error": 0.00014,
+      "precision_top_0_5pct": 0.412
+    },
+    "trees": 156
+  }
+}

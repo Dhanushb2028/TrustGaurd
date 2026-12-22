@@ -1,0 +1,69 @@
+{
+  "tenant": "brandywine-valley-fcu",
+  "holdout_window": {
+    "start": "2026-09-11T21:30:54+00:00",
+    "end": "2026-11-04T23:35:37+00:00",
+    "days": 54.1,
+    "transactions": 41482,
+    "fraud": 125
+  },
+  "rows_scored": 40125,
+  "legit_sample_weight": 1.034,
+  "heuristic_stand_in": {
+    "ms_per_transaction": 0.0451,
+    "likely_fraud_share": 0.00095,
+    "likely_fraud_fraud_cases": 26,
+    "likely_fraud_precision": 0.6592,
+    "needs_review_share": 0.02109,
+    "needs_review_fraud_cases": 60,
+    "needs_review_precision": 0.0686,
+    "likely_legit_share": 0.97796,
+    "likely_legit_fraud_cases": 39,
+    "likely_legit_precision": 0.001,
+    "fraud_total": 125
+  },
+  "sentinel": {
+    "ms_per_transaction_batch": 0.0017,
+    "seconds_to_train": 2.7,
+    "likely_fraud_share": 0.00072,
+    "likely_fraud_fraud_cases": 30,
+    "likely_fraud_precision": 1.0,
+    "needs_review_share": 0.00272,
+    "needs_review_fraud_cases": 86,
+    "needs_review_precision": 0.7619,
+    "likely_legit_share": 0.99656,
+    "likely_legit_fraud_cases": 9,
+    "likely_legit_precision": 0.0002,
+    "fraud_total": 125,
+    "full_holdout": {
+      "transactions": 41482,
+      "fraud": 125,
+      "average_precision": 0.9403,
+      "roc_auc": 0.9838,
+      "brier": 0.001508,
+      "likely_fraud_precision": 1.0,
+      "likely_fraud_recall": 0.24,
+      "likely_fraud_count": 30,
+      "likely_legit_share": 0.9966,
+      "fraud_called_likely_legit": 9,
+      "calibration_error": 0.00194,
+      "precision_top_0_5pct": 0.5797,
+      "fraud_dollars_in_top_0_5pct": 145057.47
+    },
+    "validation": {
+      "transactions": 27670,
+      "fraud": 14,
+      "average_precision": 0.7226,
+      "roc_auc": 0.9998,
+      "brier": 0.000319,
+      "likely_fraud_precision": 0.6667,
+      "likely_fraud_recall": 0.2857,
+      "likely_fraud_count": 6,
+      "likely_legit_share": 0.9986,
+      "fraud_called_likely_legit": 0,
+      "calibration_error": 0.00027,
+      "precision_top_0_5pct": 0.1014
+    },
+    "trees": 22
+  }
+}

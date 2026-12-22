@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: "Space Grotesk", Inter, sans-serif;
+  --color-navy: #0B1B33;
+  --color-navy-2: #12284A;
+  --color-navy-line: #24406B;
+  --color-mist: #C9D6EA;
+  --color-teal: #0E7490;
+  --color-teal-dark: #155E75;
+  --color-mint: #5EEAD4;
+  --color-gold: #F2B705;
+  --color-surface: #F4F7FB;
+  --color-line: #DCE3EC;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--color-surface); color: #0F172A; font-family: var(--font-sans); }
+:focus-visible { outline: 3px solid var(--color-mint); outline-offset: 2px; }
+kbd { font-family: ui-monospace, Menlo, monospace; font-size: 11px; border: 1px solid #CBD5E1; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: #fff; color: #334155; }
