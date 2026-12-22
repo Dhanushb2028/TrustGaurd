@@ -1,0 +1,95 @@
+# TrustGuard AI, local stack.
+#   make init && docker compose up --build
+# Starts Postgres and Redis, applies migrations, starts the Ingestion Gateway on :8000 and
+# the Analyst Console on :8080, then loads the two fictional demo institutions, generates
+# their rules and replays live traffic (docker compose logs -f demo-init).
+# Console: http://localhost:8080  (demo users are listed on the sign-in page)
+name: trustguard
+
+x-app-env: &app-env
+  TG_ENV: local
+  TG_DATABASE_URL: postgresql://trustguard_app:trustguard_app@postgres:5432/trustguard
+  TG_DATABASE_ADMIN_URL: postgresql://trustguard_owner:trustguard_owner@postgres:5432/trustguard
+  TG_REDIS_URL: redis://redis:6379/0
+  TG_KMS_MASTER_KEY_B64: ${TG_KMS_MASTER_KEY_B64:?Run `make init` first to create .env with a KMS key}
+  TG_OFFLINE_STORE_PATH: /app/var/offline
+  TG_DEMO_SCALE: ${TG_DEMO_SCALE:-quick}
+  TG_CONSOLE_SESSION_SECRET: ${TG_CONSOLE_SESSION_SECRET:-}
+  TG_CONSOLE_ORIGIN: http://localhost:8080
+  # inhouse (TrustGuard Rule Intelligence) | mock (baseline miner)
+  TG_RULE_GENERATOR_MODE: ${TG_RULE_GENERATOR_MODE:-inhouse}
+  # sentinel (own model per institution, CPU) | ollama | openai_compatible (vLLM, llama.cpp server)
+  TG_SMALL_LM_MODE: ${TG_SMALL_LM_MODE:-sentinel}
+  TG_SMALL_LM_ENDPOINT: ${TG_SMALL_LM_ENDPOINT:-http://ollama:11434}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: trustguard
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d trustguard"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    # Feature state is rebuildable from Postgres, but persisting it avoids a rebuild on restart.
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redisdata:/data"]
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: {context: ., dockerfile: infra/docker/Dockerfile}
+    command: ["python", "-m", "services.common.migrate"]
+    environment: *app-env
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  api:
+    build: {context: ., dockerfile: infra/docker/Dockerfile}
+    environment: *app-env
+    ports: ["8000:8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/readyz').status == 200 else 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  console:
+    build: {context: ., dockerfile: infra/docker/Dockerfile}
+    command: ["uvicorn", "--factory", "services.console.app:create_app", "--host", "0.0.0.0", "--port", "8080"]
+    environment: *app-env
+    user: root   # reads the shared ./var (offline features, outbox)
+    volumes: ["./var:/app/var"]
+    ports: ["8080:8080"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+
+  demo-init:
+    build: {context: ., dockerfile: infra/docker/Dockerfile}
+    command: ["sh", "scripts/demo_init.sh"]
+    environment: *app-env
+    user: root   # writes demo data and credentials into the bind-mounted ./var
+    volumes: ["./var:/app/var"]
+    depends_on:
+      api: {condition: service_healthy}
+
+volumes:
+  pgdata:
+  redisdata:

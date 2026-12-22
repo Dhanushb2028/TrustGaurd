@@ -1,0 +1,69 @@
+{
+  "tenant": "first-state-ccu",
+  "holdout_window": {
+    "start": "2026-09-06T23:13:10+00:00",
+    "end": "2026-10-24T13:27:42+00:00",
+    "days": 47.6,
+    "transactions": 38784,
+    "fraud": 25
+  },
+  "rows_scored": 38784,
+  "legit_sample_weight": 1.0,
+  "heuristic_stand_in": {
+    "ms_per_transaction": 0.0466,
+    "likely_fraud_share": 0.00052,
+    "likely_fraud_fraud_cases": 13,
+    "likely_fraud_precision": 0.65,
+    "needs_review_share": 0.01882,
+    "needs_review_fraud_cases": 9,
+    "needs_review_precision": 0.0123,
+    "likely_legit_share": 0.98066,
+    "likely_legit_fraud_cases": 3,
+    "likely_legit_precision": 0.0001,
+    "fraud_total": 25
+  },
+  "sentinel": {
+    "ms_per_transaction_batch": 0.0383,
+    "seconds_to_train": 14.9,
+    "likely_fraud_share": 0.00075,
+    "likely_fraud_fraud_cases": 17,
+    "likely_fraud_precision": 0.5862,
+    "needs_review_share": 0.01134,
+    "needs_review_fraud_cases": 8,
+    "needs_review_precision": 0.0182,
+    "likely_legit_share": 0.98791,
+    "likely_legit_fraud_cases": 0,
+    "likely_legit_precision": 0.0,
+    "fraud_total": 25,
+    "full_holdout": {
+      "transactions": 38784,
+      "fraud": 25,
+      "average_precision": 0.53,
+      "roc_auc": 0.9997,
+      "brier": 0.000462,
+      "likely_fraud_precision": 0.5862,
+      "likely_fraud_recall": 0.68,
+      "likely_fraud_count": 29,
+      "likely_legit_share": 0.9879,
+      "fraud_called_likely_legit": 0,
+      "calibration_error": 0.00087,
+      "precision_top_0_5pct": 0.1295,
+      "fraud_dollars_in_top_0_5pct": 44319.63
+    },
+    "validation": {
+      "transactions": 26981,
+      "fraud": 31,
+      "average_precision": 0.632,
+      "roc_auc": 0.9974,
+      "brier": 0.000808,
+      "likely_fraud_precision": 1.0,
+      "likely_fraud_recall": 0.1935,
+      "likely_fraud_count": 6,
+      "likely_legit_share": 0.9897,
+      "fraud_called_likely_legit": 3,
+      "calibration_error": 0.00046,
+      "precision_top_0_5pct": 0.1866
+    },
+    "trees": 867
+  }
+}
